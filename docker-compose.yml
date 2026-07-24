@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: ./python-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./python-backend/.env
+    environment:
+      TECHATHON_SKIP_TRUSTSTORE: ${TECHATHON_SKIP_TRUSTSTORE:-0}
+      LEO_TIMEOUT_SECONDS: ${LEO_TIMEOUT_SECONDS:-120}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      PYTHON_API_URL: http://backend:8000
+      PYTHON_API_TIMEOUT_MS: ${PYTHON_API_TIMEOUT_MS:-600000}
+    depends_on:
+      backend:
+        condition: service_healthy

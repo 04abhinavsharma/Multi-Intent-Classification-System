@@ -1,0 +1,60 @@
+# ---------------------------------------------------------------
+# SECRETS — never commit these, ever
+# ---------------------------------------------------------------
+.env
+.env.*
+*.key
+secrets.json
+
+# ---------------------------------------------------------------
+# Python cache — generated automatically, bloats the repo,
+# differs per machine, and reveals nothing useful to teammates
+# ---------------------------------------------------------------
+__pycache__/
+*.py[cod]        # .pyc  .pyo  .pyd  compiled bytecode
+
+# ---------------------------------------------------------------
+# pytest cache — generated on every test run, local only
+# ---------------------------------------------------------------
+.pytest_cache/
+
+# ---------------------------------------------------------------
+# Virtual environments — massive folders (thousands of files),
+# fully reproducible from requirements.txt, never shared
+# ---------------------------------------------------------------
+venv/
+.venv/
+env/
+.env/
+
+# ---------------------------------------------------------------
+# VS Code workspace settings — personal editor config,
+# not part of the project itself
+# ---------------------------------------------------------------
+.vscode/
+
+# ---------------------------------------------------------------
+# PDFs and large binary files — Git can't diff them meaningfully,
+# they bloat clone size, and Claude.pdf looks like personal notes
+# ---------------------------------------------------------------
+*.pdf
+
+# ---------------------------------------------------------------
+# OS junk — Windows and macOS leave these everywhere
+# ---------------------------------------------------------------
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ---------------------------------------------------------------
+# Build / dist artifacts — generated, not source
+# ---------------------------------------------------------------
+dist/
+build/
+*.egg-info/
+
+# ---------------------------------------------------------------
+# Miscellaneous — logs, coverage reports, and other local files
+# ---------------------------------------------------------------
+Claude.pdf
+PS.pdf
