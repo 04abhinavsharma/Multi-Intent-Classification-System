@@ -1,0 +1,1 @@
+need to make nextjs frontend here and backend so that the python backend with django can get connected to the nextjs backend

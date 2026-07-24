@@ -1,0 +1,90 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #f7f8fa;
+  font-family: var(--font-sans), Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+::selection {
+  background: rgba(79, 70, 229, 0.16);
+}
+
+::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d7dae0;
+  border-radius: 8px;
+  border: 2px solid #f7f8fa;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c1c5ce;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Soft elevation pulse for an active/running card — no harsh ring */
+@keyframes ir-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.12), 0 4px 12px rgba(16, 24, 40, 0.06);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.22), 0 8px 20px rgba(16, 24, 40, 0.1);
+  }
+}
+
+@keyframes ir-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ir-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ir-dotpulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Traveling highlight along an active connector — "data flowing" */
+@keyframes ir-flow {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+@keyframes ir-feed-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

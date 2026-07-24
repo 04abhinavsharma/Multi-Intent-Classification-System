@@ -1,0 +1,54 @@
+.card-swap-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -34%);
+  transform-origin: center center;
+  perspective: 1400px;
+  overflow: visible;
+}
+
+.card-swap-container.fullscreen {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 96px);
+}
+
+.card-swap-container.fullscreen .card {
+  top: 50%;
+  left: 50%;
+}
+
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 16px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (max-width: 1024px) {
+  .card-swap-container {
+    transform: translate(-50%, -34%) scale(0.82);
+  }
+
+  .card-swap-container.fullscreen {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .card-swap-container {
+    transform: translate(-50%, -34%) scale(0.6);
+  }
+
+  .card-swap-container.fullscreen {
+    transform: none;
+  }
+}
