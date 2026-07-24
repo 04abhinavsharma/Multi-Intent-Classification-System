@@ -1,0 +1,31 @@
+pydantic>=2.7,<3.0
+sentence-transformers>=2.7,<4.0
+numpy>=1.26,<3.0
+PyYAML>=6.0,<7.0
+# Makes Python's SSL stack use the OS cert store (needed behind corporate TLS proxies).
+truststore>=0.9,<1.0
+# Auto-loads .env at package import. Tiny, zero deps.
+python-dotenv>=1.0,<2.0
+# Async HTTP client used by techathon.llm.LeoAgentClient to call the internal
+# GEP Leo agentic-orchestration platform. The ONLY direct HTTP consumer for
+# LLM traffic in the codebase.
+httpx>=0.27,<1.0
+# Optional segmenter backend: better multi-intent splitting via dep parsing.
+# After install run once: python -m spacy download en_core_web_sm
+spacy>=3.7,<4.0
+# Optional, only needed when wiring up the LangGraph adapter from techathon.graph
+langgraph>=0.2,<1.0
+# Optional LLM backend for LangGraph synthesis nodes (planner/agents/merger)
+openai>=1.40,<2.0
+# HTTP bridge that exposes the pipeline to the Next.js frontend (see server.py)
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+# Required by FastAPI for multipart/form-data (PDF upload on /api/execute)
+python-multipart>=0.0.9,<1.0
+# doc_qa: document ingestion, OCR, and RAG pipeline
+pdfplumber>=0.11,<1.0
+python-docx>=1.1,<2.0
+# OCR fallback for scanned PDFs (also requires Tesseract binary: https://github.com/tesseract-ocr/tesseract)
+pytesseract>=0.3,<1.0
+Pillow>=10.0,<12.0
+pdf2image>=1.17,<2.0
